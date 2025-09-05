@@ -1,0 +1,95 @@
+<html>
+<head>
+<meta charset="UTF-8">
+  <title>Taller JS 1 sept 2025</title>
+
+</head>
+
+<body>
+    
+<script>
+
+// ejercicio calculadora
+// Definición de la clase Calculadora
+class Calculadora {
+  constructor(valor1, valor2) {
+    this.valor1 = valor1;
+    this.valor2 = valor2;
+  }
+
+  // Método para sumar
+  sumar() {
+    return this.valor1 + this.valor2;
+  }
+
+  // Método para restar
+  restar() {
+    return this.valor1 - this.valor2;
+  }
+
+  // Método para multiplicar
+  multiplicar() {
+    return this.valor1 * this.valor2;
+  }
+
+  // Método para dividir
+  dividir() {
+    if (this.valor2 !== 0) {
+      return this.valor1 / this.valor2;
+    } else {
+      return "Error: No se puede dividir entre cero.";
+    }
+  }
+
+  // Método para imprimir resultados
+  imprimir() {
+    console.log(`Valores: ${this.valor1} y ${this.valor2}`);
+    console.log(`Suma: ${this.sumar()}`);
+    console.log(`Resta: ${this.restar()}`);
+    console.log(`Multiplicacion: ${this.multiplicar()}`);
+    console.log(`Division: ${this.dividir()}`);
+  }
+}
+
+// se muestra en la consola, no en la ventana
+const calc = new Calculadora(10, 5);
+calc.imprimir();
+
+
+
+
+//Ejercicio Clase fechas
+
+class Fecha {
+  // Método estático para retornar el nombre del mes
+  static retornarMes(mes) {
+    const meses = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    if (mes >= 1 && mes <= 12) {
+      return meses[mes - 1]; // -1 porque el array empieza en 0
+    } else {
+      return "Error: mes invalido (debe estar entre 1 y 12)";
+    }
+  }
+
+  // Método estático para retornar la fecha completa actual
+  static fechaCompleta() {
+    const hoy = new Date(); 
+    const dia = hoy.getDate();
+    const mes = hoy.getMonth() + 1; // getMonth devuelve 0-11
+    const año = hoy.getFullYear();
+
+    return `${dia}-${mes}-${año}`;
+  }
+}
+
+// se muestra en la consola, no en la ventana
+console.log(Fecha.retornarMes(10)); // "Octubre"
+console.log(Fecha.fechaCompleta()); // "1-9-2025" (según la fecha de hoy)
+
+</script>
+</body>
+</html>
